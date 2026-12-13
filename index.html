@@ -2407,6 +2407,9 @@ function renderChars(){
     if(!skills.length && !skins.length) continue;
     cards++; records += skills.length + skins.length;
 
+    const showSkills = cs.type !== 'skins' && !(hideLocked && profile && !skills.length);
+    const showSkins = cs.type !== 'skills' && !(hideLocked && profile && !skins.length);
+
     const allEntries = [...s.skills, ...s.skins];
     const owned = allEntries.filter(e => entryState(s, e) === 'owned').length;
     const total = allEntries.length;
@@ -2419,8 +2422,12 @@ function renderChars(){
       : '';
 
     const blocks = [];
-    if(cs.type !== 'skins') blocks.push(charBlock('Скиллы', skills, 'skills', col, s.skills.length ? 'В этом фильтре умений нет.' : 'Альтернативных умений нет.', s));
-    if(cs.type !== 'skills') blocks.push(charBlock('Облики', skins, 'skins', col, s.skins.length ? 'В этом фильтре обликов нет.' : 'Обликов нет.', s));
+    if(showSkills) blocks.push(charBlock('Скиллы', skills, 'skills', col, s.skills.length ? 'В этом фильтре умений нет.' : 'Альтернативных умений нет.', s));
+    if(showSkins) blocks.push(charBlock('Облики', skins, 'skins', col, s.skins.length ? 'В этом фильтре обликов нет.' : 'Обликов нет.', s));
+
+    const counts = [];
+    if(showSkills) counts.push(`${skills.length} ${plural(skills.length, 'скилл', 'скилла', 'скиллов')}`);
+    if(showSkins) counts.push(`${skins.length} ${plural(skins.length, 'облик', 'облика', 'обликов')}`);
 
     html += `<article class="pcard" style="--c:${col}">
       <div class="phead">
@@ -2429,7 +2436,7 @@ function renderChars(){
           <h2>${esc(s.name)}</h2>
           <div class="pmeta">${packChip(s.pack)}<span>${esc((CPACK[s.pack] || {}).title || '')}</span><span>·</span><span>${esc(s.role)}</span>${badges}</div>
         </div>
-        <div class="pcounts">${s.skills.length} ${plural(s.skills.length, 'скилл', 'скилла', 'скиллов')}<br>${s.skins.length} ${plural(s.skins.length, 'облик', 'облика', 'обликов')}</div>
+        <div class="pcounts">${counts.join('<br>')}</div>
       </div>
       ${blocks.join('')}
     </article>`;
