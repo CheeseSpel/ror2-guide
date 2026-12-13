@@ -618,7 +618,7 @@ function renderMain(){
     Иконки предметов, способностей и персонажей взяты с <a href="https://riskofrain2.wiki.gg/wiki/Category:Item_icons" target="_blank" rel="noreferrer" style="color:#8fb0e6">riskofrain2.wiki.gg</a> и принадлежат их правообладателям.
     Список персонажей: 11 базовых + Heretic, Survivors of the Void (2), Seekers of the Storm (3),
     Alloyed Collective (2), Hallowed Concepts (Acolyte, Enforcer) — всего 21 персонаж. Плюс ${uni} универсальных билдов,
-    которые подходят большинству выживших.`;
+    которые подходят большинству <a class="secret" href="pages/egor.html" aria-label="Секрет">выживших</a>.`;
 
   applySearch();
 }

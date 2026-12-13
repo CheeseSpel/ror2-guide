@@ -399,3 +399,27 @@
     .pactions{margin-left:0;width:100%}
     .pbtn{flex:1;justify-content:center}
   }
+
+  /* ---------- секретная ссылка в подвале ---------- */
+  .secret{color:inherit;text-decoration:none;cursor:default}
+  .secret:hover{color:inherit;text-decoration:none}
+  .secret:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:4px}
+
+  /* ---------- секретная страница ---------- */
+  .egor{min-height:calc(100vh - 72px);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+  .egor-card{position:relative;z-index:2;max-width:520px;padding:34px 28px;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(160deg,rgba(255,183,116,.10),rgba(17,25,44,.72) 48%);
+    box-shadow:0 30px 90px -40px rgba(255,166,96,.55);
+    display:flex;flex-direction:column;align-items:center;gap:10px}
+  .egor-peach{font-size:74px;line-height:1;display:inline-block;animation:wobble 3.2s ease-in-out infinite}
+  .egor h1{margin:14px 0 2px;font-size:38px;letter-spacing:.4px}
+  .egor-sub{margin:0;font-size:17px;color:#ffcf9a;font-weight:600}
+  .egor-note{margin:18px auto 22px;font-size:13px;color:var(--muted);line-height:1.6;max-width:400px}
+  .egor .pbtn{margin:0}
+  .egor .pbtn.milk{background:linear-gradient(160deg,#fff6e8,#ffd9a8);color:#3a2410;margin-top:10px}
+  @keyframes wobble{
+    0%,100%{transform:rotate(-6deg) translateY(0)}
+    50%{transform:rotate(6deg) translateY(-6px)}
+  }
+  .milkdrop{position:fixed;top:-50px;z-index:99;pointer-events:none;animation:fall 2.4s linear forwards}
+  @keyframes fall{to{transform:translateY(112vh) rotate(220deg);opacity:.15}}

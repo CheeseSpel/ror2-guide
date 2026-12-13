@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Егор попа</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="egor">
+
+<div class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <div class="logo">☔</div>
+      <div>
+        <h1>Risk of Rain 2 · Гайд</h1>
+        <p>Билды, предметы и персонажи в одном месте</p>
+      </div>
+    </a>
+    <a class="pbtn ghost" href="index.html" style="margin-left:auto">← К билдам</a>
+  </div>
+</div>
+
+<main class="view egor">
+  <div class="egor-card">
+    <div class="egor-peach">🍑</div>
+    <h1>Егор попа</h1>
+    <p class="egor-sub">и он молокосися</p>
+    <p class="egor-note">Ты нашёл секретную страницу. Сюда ведёт только одно слово в самом низу страницы с билдами. Никаких предметов, затмений и билдов — только Егор и его молоко.</p>
+    <button class="pbtn milk" id="milkBtn" type="button">Помолокоситься 🥛</button>
+    <a class="pbtn ghost" href="index.html">← Вернуться к билдам</a>
+    <p class="egor-note" id="milkCount" style="margin:16px auto 0;font-size:12px;opacity:.75">молокосий: 0</p>
+  </div>
+</main>
+
+<script>
+  let milkCount = 0;
+  const label = document.getElementById('milkCount');
+  document.getElementById('milkBtn').addEventListener('click', () => {
+    milkCount++;
+    label.textContent = 'молокосий: ' + milkCount;
+    for (let i = 0; i < 14; i++) {
+      const drop = document.createElement('span');
+      drop.className = 'milkdrop';
+      drop.textContent = '🥛';
+      drop.style.left = (Math.random() * 100) + 'vw';
+      drop.style.fontSize = (18 + Math.random() * 24) + 'px';
+      drop.style.animationDelay = (Math.random() * 0.5) + 's';
+      drop.style.animationDuration = (1.8 + Math.random() * 1.1) + 's';
+      document.body.appendChild(drop);
+      setTimeout(() => drop.remove(), 3200);
+    }
+  });
+</script>
+</body>
+</html>
