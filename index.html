@@ -469,7 +469,7 @@
       <label class="pbtn" for="profileFile">📂 Загрузить сохранение</label>
       <input type="file" id="profileFile" accept=".xml,text/xml,application/xml" hidden>
       <button class="pbtn ghost hide" id="profileClear" type="button">Сбросить</button>
-      <label class="pcheck"><input type="checkbox" id="hideLocked"> Скрыть закрытые</label>
+      <label class="pcheck" title="Показать только скиллы и облики, которые ещё не открыты"><input type="checkbox" id="onlyLocked"> Только закрытые</label>
     </div>
   </div>
   <div class="profilehint">Файл профиля лежит в <code>Steam\userdata\&lt;SteamID&gt;\632360\remote\UserProfiles\&lt;id&gt;.xml</code>. Он читается прямо в браузере и никуда не отправляется; в памяти страницы сохраняются только списки открытого. Можно перетащить XML прямо на эту панель. Отметки «есть» ставятся по полученным достижениям, а уровень затмения — по записям профиля вида <code>Eclipse.&lt;персонаж&gt;.&lt;уровень&gt;</code>.</div>
@@ -2224,7 +2224,7 @@ const DEFAULT_SURV = new Set(['Commando','Huntress','MUL-T','Engineer','Artifice
 /* ---------- профиль игрока ---------- */
 const PROFILE_KEY = 'ror2profile.v1';
 let profile = null;
-let hideLocked = false;
+let onlyLocked = false;
 
 function parseProfileXml(text){
   if(!/<UserProfile[\s>]/i.test(text) || !/<achievementsList>/i.test(text)){
@@ -2274,8 +2274,8 @@ function profileStatus(){
   const clear = document.getElementById('profileClear');
   bar.classList.toggle('ok', !!profile);
   clear.classList.toggle('hide', !profile);
-  const hide = document.getElementById('hideLocked');
-  hide.disabled = !profile;
+  const only = document.getElementById('onlyLocked');
+  only.disabled = !profile;
   if(!profile){
     el.innerHTML = 'Профиль не загружен: скиллы и облики показаны без отметок.';
     return;
@@ -2346,11 +2346,13 @@ function initProfile(){
     profile = null;
     try{ localStorage.removeItem(PROFILE_KEY); }catch(e){}
     document.getElementById('profileBar').classList.remove('err');
+    onlyLocked = false;
+    document.getElementById('onlyLocked').checked = false;
     profileStatus();
     renderChars();
   });
-  document.getElementById('hideLocked').addEventListener('change', ev => {
-    hideLocked = ev.target.checked;
+  document.getElementById('onlyLocked').addEventListener('change', ev => {
+    onlyLocked = ev.target.checked;
     renderChars();
   });
   const bar = document.getElementById('profileBar');
@@ -2400,15 +2402,15 @@ function renderChars(){
     const col = PACK_COLOR[s.pack] || 'var(--accent)';
     let skills = (cs.type === 'skins' ? [] : s.skills.filter(e => (cs.pack === 'all' || e[2] === cs.pack) && match(e)));
     let skins = (cs.type === 'skills' ? [] : s.skins.filter(e => (cs.pack === 'all' || e[2] === cs.pack) && match(e)));
-    if(hideLocked && profile){
-      skills = skills.filter(e => entryState(s, e) === 'owned');
-      skins = skins.filter(e => entryState(s, e) === 'owned');
+    if(onlyLocked && profile){
+      skills = skills.filter(e => entryState(s, e) === 'locked');
+      skins = skins.filter(e => entryState(s, e) === 'locked');
     }
     if(!skills.length && !skins.length) continue;
     cards++; records += skills.length + skins.length;
 
-    const showSkills = cs.type !== 'skins' && !(hideLocked && profile && !skills.length);
-    const showSkins = cs.type !== 'skills' && !(hideLocked && profile && !skins.length);
+    const showSkills = cs.type !== 'skins' && !(onlyLocked && profile && !skills.length);
+    const showSkins = cs.type !== 'skills' && !(onlyLocked && profile && !skins.length);
 
     const allEntries = [...s.skills, ...s.skins];
     const owned = allEntries.filter(e => entryState(s, e) === 'owned').length;
