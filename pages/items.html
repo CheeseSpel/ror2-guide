@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предметы · RoR2</title>
+<meta name="description" content="Каталог предметов Risk of Rain 2: все редкости, снаряжение и руны дополнений — что делает и когда брать.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="items">
+
+<div class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <div class="logo">☔</div>
+      <div>
+        <h1>Risk of Rain 2 · Гайд</h1>
+        <p>Билды, предметы и персонажи в одном месте</p>
+      </div>
+    </a>
+    <nav class="tabs" id="tabs">
+      <a class="tab" href="index.html">Билды</a>
+      <a class="tab on" href="pages/items.html" aria-current="page">Предметы</a>
+      <a class="tab" href="pages/characters.html">Персонажи</a>
+    </nav>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="Найти предмет…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<main class="view" id="view-items">
+  <div class="view-title">
+    <h2>Предметы</h2>
+    <p>Все редкости, снаряжение и руны дополнений — что делает и когда брать</p>
+    <span class="pfound" id="itemsFound"></span>
+  </div>
+  <p class="view-sub">Полный каталог с любительским переводом и оригинальным названием. Сначала смотри на редкость и на то, к какому стилю игры предмет подходит, а не на цифры в вакууме.</p>
+  <div class="catfilters" id="catFilters"></div>
+  <div id="catBody"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>

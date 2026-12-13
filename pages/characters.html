@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персонажи · RoR2</title>
+<meta name="description" content="Risk of Rain 2: альтернативные скиллы и облики всех выживших — условия открытия и отметки по сохранению Steam.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="chars">
+
+<div class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html">
+      <div class="logo">☔</div>
+      <div>
+        <h1>Risk of Rain 2 · Гайд</h1>
+        <p>Билды, предметы и персонажи в одном месте</p>
+      </div>
+    </a>
+    <nav class="tabs" id="tabs">
+      <a class="tab" href="index.html">Билды</a>
+      <a class="tab" href="pages/items.html">Предметы</a>
+      <a class="tab on" href="pages/characters.html" aria-current="page">Персонажи</a>
+    </nav>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="Найти скилл или облик…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<main class="view" id="view-chars">
+  <div class="view-title">
+    <h2>Персонажи</h2>
+    <p>Альтернативные скиллы и облики — как открыть</p>
+    <span class="pfound" id="charsFound"></span>
+  </div>
+  <p class="view-sub">Базовые умения не перечислены: показаны только разблокируемые альтернативы. Названия умений и достижений — английские, как в игре; условия — по официальной wiki.</p>
+  <div class="profilebar" id="profileBar">
+    <div class="pstat" id="profileStatus">Профиль не загружен: скиллы и облики показаны без отметок.</div>
+    <div class="pactions">
+      <label class="pbtn" for="profileFile">📂 Загрузить сохранение</label>
+      <input type="file" id="profileFile" accept=".xml,text/xml,application/xml" hidden>
+      <button class="pbtn ghost hide" id="profileClear" type="button">Сбросить</button>
+      <label class="pcheck" title="Показать только скиллы и облики, которые ещё не открыты"><input type="checkbox" id="onlyLocked"> Не открытые</label>
+    </div>
+  </div>
+  <div class="profilehint">Файл профиля лежит в <code>Steam\userdata\&lt;SteamID&gt;\632360\remote\UserProfiles\&lt;id&gt;.xml</code>. Он читается прямо в браузере и никуда не отправляется; в памяти страницы сохраняются только списки открытого. Можно перетащить XML прямо на эту панель. Отметки «есть» ставятся по полученным достижениям, а уровень затмения — по записям профиля вида <code>Eclipse.&lt;персонаж&gt;.&lt;уровень&gt;</code>.</div>
+  <div class="filters-row">
+    <span class="lbl">Дополнение</span>
+    <div class="pchips" id="packChips"></div>
+    <span class="lbl" style="margin-left:8px">Тип</span>
+    <div class="seg" id="typeSeg">
+      <button data-type="all" class="on">Всё</button>
+      <button data-type="skills">Скиллы</button>
+      <button data-type="skins">Облики</button>
+    </div>
+  </div>
+  <div class="pgrid" id="charGrid"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="scripts.js"></script>
+</body>
+</html>
